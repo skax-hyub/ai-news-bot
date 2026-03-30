@@ -23,13 +23,19 @@ def format_markdown(digest: Digest) -> str:
 
     markdown = template.render(
         date=digest.date,
+        # Tier 1: 핵심 브리핑
+        today_summary=digest.today_summary,
         headline_title=digest.headline_title,
-        headline_analysis=digest.headline_analysis,
+        headline_simple=digest.headline_simple,
         headline_url=digest.headline_url,
+        briefs=digest.briefs,
+        # Tier 2: 심층 분석
         stories=digest.stories,
         research=digest.research,
         quick_bites=digest.quick_bites,
         expert_take=digest.expert_take,
+        # 용어 사전
+        glossary=digest.glossary,
     )
 
     logger.info(f"Formatted digest: {len(markdown)} characters")

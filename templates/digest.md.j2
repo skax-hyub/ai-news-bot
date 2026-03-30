@@ -2,19 +2,52 @@
 
 ---
 
-## 🔥 오늘의 헤드라인
+# 📌 핵심 브리핑
 
-### {{ headline_title }}
+> 누구나 읽을 수 있는 오늘의 AI 뉴스
 
-{{ headline_analysis }}
+## 오늘 AI 세계에서 무슨 일이?
 
-🔗 [원문 보기]({{ headline_url }})
+{{ today_summary }}
 
 ---
 
-## 📰 주요 뉴스
-{% for story in stories %}
+### 🔥 {{ headline_title }}
 
+{{ headline_simple }}
+
+🔗 [원문 보기]({{ headline_url }})
+
+{% for brief in briefs %}
+### {{ loop.index }}. {{ brief.title }}
+
+→ {{ brief.why_it_matters }}
+{% if brief.url %}
+🔗 [{{ brief.source }}]({{ brief.url }})
+{% endif %}
+
+{% endfor %}
+{% if glossary %}
+---
+
+## 📚 오늘의 AI 용어
+
+> 본문에 나온 기술 용어를 쉽게 풀어드립니다
+
+{% for term in glossary %}
+**{{ term.term }}**
+- {{ term.definition }}
+- 💡 쉽게 말하면: {{ term.analogy }}
+
+{% endfor %}
+{% endif %}
+---
+
+# 🔍 심층 분석
+
+> AI 전문가를 위한 기술적 분석
+
+{% for story in stories %}
 ### {{ loop.index }}. {{ story.title_ko }}
 > {{ story.title_en }}
 
@@ -23,8 +56,8 @@
 💡 **전문가 코멘트**: {{ story.expert_comment }}
 
 📌 {{ story.source }} | [원문]({{ story.url }})
-{% endfor %}
 
+{% endfor %}
 {% if research %}
 ---
 
@@ -36,11 +69,11 @@
 {{ paper.summary }}
 
 - **핵심 기여**: {{ paper.key_contribution }}
-- **한계점**: {{ paper.limitations }}
+- **실무 영향**: {{ paper.practical_impact }}
 {% if paper.url %}- 🔗 [논문 링크]({{ paper.url }}){% endif %}
+
 {% endfor %}
 {% endif %}
-
 {% if quick_bites %}
 ---
 
